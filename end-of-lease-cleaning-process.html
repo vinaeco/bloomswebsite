@@ -52,6 +52,22 @@
 </head>
 <body>
 <header class="site-header">
+<div id="xmas-banner" style="background:#1D4D2F;color:#FBF7F1;padding:10px 48px 10px 20px;text-align:center;font-family:inherit;line-height:1.5;position:relative;">
+  <p style="margin:0 0 2px;font-size:15px;font-weight:700;">&#127876; Wishing all our wonderful customers a very Merry Christmas and a Happy New Year!</p>
+  <p style="margin:0;font-size:12.5px;opacity:0.88;">Thank you for your support throughout the year. We look forward to helping you enjoy a fresh, sparkling start to the New Year! From our team to yours &#10084;&#65039;</p>
+  <button onclick="dismissXmasBanner()" aria-label="Close" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#FBF7F1;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1;padding:0;">&times;</button>
+</div>
+<script>
+(function(){if(localStorage.getItem('blooms-xmas-2024')){var b=document.getElementById('xmas-banner');if(b)b.style.display='none';}})();
+function dismissXmasBanner(){
+  localStorage.setItem('blooms-xmas-2024','1');
+  var b=document.getElementById('xmas-banner');
+  b.style.transition='max-height 0.3s ease,opacity 0.3s ease,padding 0.3s ease';
+  b.style.overflow='hidden';b.style.maxHeight='0';b.style.opacity='0';
+  b.style.paddingTop='0';b.style.paddingBottom='0';
+  setTimeout(function(){b.style.display='none';},320);
+}
+</script>
   <a class="brand" href="/">
     <img src="assets/logo-mark.webp" alt="Blooms Cleaning">
     <span>Blooms Cleaning</span>
