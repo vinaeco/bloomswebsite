@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/deep-cleaning", "destination": "/end-of-lease-cleaning", "permanent": true },
+    { "source": "/house-cleaning", "destination": "/end-of-lease-cleaning", "permanent": true }
+  ]
 }
