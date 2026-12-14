@@ -11,6 +11,11 @@
   gtag('js', new Date());
 
   gtag('config', 'AW-18476934780');
+  // Taps on a phone number count as a Google Ads "Phone tap" conversion (recorded only for ad visitors).
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) gtag('event', 'conversion', {'send_to': 'AW-18476934780/yPEKCO6PkMwdEPzMvupE'});
+  });
 </script>
 <title>Reliable End of Lease Cleaning in Valley Heights | Blooms</title>
 <meta name="description" content="Reliable, locally owned end of lease cleaning in Valley Heights, Blue Mountains &mdash; quoted before we start, with carpet steam cleaning available.">

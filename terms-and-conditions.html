@@ -10,6 +10,11 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'AW-18476934780');
+  // Taps on a phone number count as a Google Ads "Phone tap" conversion (recorded only for ad visitors).
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) gtag('event', 'conversion', {'send_to': 'AW-18476934780/yPEKCO6PkMwdEPzMvupE'});
+  });
 </script>
 <title>Terms &amp; Conditions | Blooms Cleaning</title>
 <meta name="description" content="Terms and conditions for end of lease cleaning services provided by Blooms Cleaning and Home Services, Blue Mountains NSW.">

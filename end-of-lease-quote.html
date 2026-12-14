@@ -30,6 +30,7 @@
   window.BLOOMS_TRACKING = {
     googleAdsId: 'AW-18476934780',        // Google Ads tag ID, e.g. 'AW-123456789'
     googleAdsLeadLabel: 'l_38CIWag4cdEPzMvupE', // Conversion label of the "Quote request" conversion action (Google Ads)
+    googleAdsCallLabel: 'yPEKCO6PkMwdEPzMvupE', // Conversion label of the "Phone tap" conversion action (Google Ads)
     metaPixelId: ''         // Optional, e.g. '123456789012345'
   };
 </script>
@@ -46,6 +47,15 @@
       window.gtag('js', new Date());
       window.gtag('config', t.googleAdsId);
     }
+    // Taps on a phone number count as a Google Ads "Phone tap" conversion.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+      if (!a) return;
+      window.dataLayer.push({ event: 'phone_tap', page: location.pathname });
+      if (t.googleAdsId && t.googleAdsCallLabel && window.gtag) {
+        window.gtag('event', 'conversion', { send_to: t.googleAdsId + '/' + t.googleAdsCallLabel });
+      }
+    });
     if (t.metaPixelId) {
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
